@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import Top50 from "@/components/Top50";
 import Awards from "@/components/Awards";
 import Menu from "@/components/Menu";
 import HomeGallery from "@/components/HomeGallery";
@@ -10,6 +11,7 @@ export default function Home() {
         <>
             <HolidayModal />
             <Hero />
+            <Top50 />
 
             <section id="about">
                 <Awards />
