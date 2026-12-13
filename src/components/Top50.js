@@ -1,28 +1,30 @@
-// The 2026 "50 Best Italian Restaurants in Florida" list (Daily Rank Dept.), shown right under the hero.
-// Four Naples restaurants are on that list; Panevino is one of them.
+// The 2026 "50 Best Italian Restaurants in Florida" list (Daily Rank Dept.), shown right under the hero
+// as the same picture the social posts use: the tall one on a phone, the wide one on larger screens.
+// The whole picture dials the restaurant, like the holiday picture does.
 export default function Top50() {
     return (
-        <section className="w-full bg-accent py-16 md:py-20" aria-labelledby="top50-title">
-            <div className="container mx-auto text-center">
-                <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-                    New for 2026
-                </p>
-                <h2 id="top50-title" className="mx-auto max-w-3xl text-4xl font-bold text-primary md:text-5xl">
-                    One of the 50 Best Italian Restaurants in Florida
+        <section className="w-full bg-accent py-12 md:py-16" aria-labelledby="top50-title">
+            <div className="container mx-auto">
+                <h2 id="top50-title" className="sr-only">
+                    Panevino Ristorante is one of the 50 Best Italian Restaurants in Florida (Daily Rank Dept., 2026)
                 </h2>
-                <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-secondary">
-                    Daily Rank Dept. has named Panevino Ristorante on its 2026 list of the 50 best Italian
-                    restaurants in the whole state of Florida, one of only four in Naples. To every guest
-                    who has sat at our tables since 1994: thank you. This one belongs to you too.
-                </p>
                 <a
                     href="tel:2395148655"
                     data-cta="top50"
-                    aria-label="Call Panevino Ristorante Naples at 239-514-8655 to reserve a table"
-                    className="mt-8 inline-block rounded-md bg-primary px-8 py-3 text-lg font-semibold text-white"
+                    aria-label="One of the 50 Best Italian Restaurants in Florida. Call Panevino Ristorante Naples at 239-514-8655 to reserve a table"
+                    className="mx-auto block w-full max-w-md md:max-w-3xl"
                 >
-                    <span className="block text-base font-medium sm:inline sm:text-lg sm:font-semibold">Reserve your table: </span>
-                    <span className="whitespace-nowrap">(239) 514-8655</span>
+                    <picture>
+                        <source media="(min-width: 768px)" srcSet="/images/social/top50-google.jpg" width="1200" height="900" />
+                        <img
+                            src="/images/social/top50-feed.jpg"
+                            alt="One of the 50 Best Italian Restaurants in Florida, Daily Rank Dept. 2026. Thank you to every guest who made it happen. Panevino Ristorante, Naples, since 1994. (239) 514-8655"
+                            width="1080"
+                            height="1350"
+                            loading="lazy"
+                            className="h-auto w-full rounded-lg shadow-lg"
+                        />
+                    </picture>
                 </a>
             </div>
         </section>
