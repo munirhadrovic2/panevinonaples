@@ -14,6 +14,7 @@ import {
     DAYS,
     DIRECTIONS_URL,
     MAP_EMBED_URL,
+    PLAZA,
 } from "@/data/visit";
 
 // Where the restaurant is, when it is open and how far it is from the places around it.
@@ -101,7 +102,8 @@ const QUESTIONS = [
         question: "Where exactly is Panevino?",
         answer: (
             <>
-                At {ADDRESS_LINE}, on Tamiami Trail North (US 41) at Vanderbilt Beach Road, in the plaza with Publix.
+                At {ADDRESS_LINE}, in {PLAZA}, the plaza with Publix on Tamiami Trail North (US 41) at Vanderbilt
+                Beach Road.
             </>
         ),
     },
@@ -167,6 +169,8 @@ export default function LocationPage() {
                             <address className={`${BODY} not-italic mb-6`}>
                                 Panevino Ristorante
                                 <br />
+                                {PLAZA}
+                                <br />
                                 {ADDRESS_LINE}
                             </address>
 
@@ -213,8 +217,8 @@ export default function LocationPage() {
                         <h2 className={H2}>How to find us</h2>
                         <p className={`${BODY} mb-4`}>
                             Panevino Ristorante is in North Naples, on Tamiami Trail North, the road also signed as
-                            US 41 that runs the length of Naples. The restaurant is at the corner with Vanderbilt
-                            Beach Road, in the plaza with Publix.
+                            US 41 that runs the length of Naples. The restaurant is in {PLAZA}, the plaza with
+                            Publix at the corner with Vanderbilt Beach Road.
                         </p>
                         <p className={BODY}>
                             From the Gulf side, Vanderbilt Beach Road leads straight from the beach to our corner.

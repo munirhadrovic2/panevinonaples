@@ -29,3 +29,7 @@ export const DIRECTIONS_URL =
 export const MAP_LISTING_URL = "https://maps.google.com/?cid=17519805545719840168";
 export const MAP_EMBED_URL =
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3525.1615945099924!2d-81.8090155881942!3d26.232610877115057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88db1eec86ed5663%3A0xf322da51e68cbda8!2sPanevino%20Ristorante%20Naples!5e0!3m2!1sen!2sus!4v1713993029483!5m2!1sen!2sus";
+
+// The shopping plaza the restaurant is in. Checked 17 Dec 2026: Google Maps lists the restaurant as
+// "Located in: The Marketplace at Pelican Bay", and Publix names its store next door the same way.
+export const PLAZA = "The Marketplace at Pelican Bay";
