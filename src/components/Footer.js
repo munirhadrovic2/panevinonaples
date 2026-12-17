@@ -56,13 +56,13 @@ export default function Footer() {
                         <h3 className="text-2xl font-bold text-primary mb-6">Opening Hours</h3>
                         <ul className="space-y-2">
                             {[
-                                ["Monday", "5:00 PM - 9:30 PM"],
-                                ["Tuesday", "5:00 PM - 9:30 PM"],
-                                ["Wednesday", "5:00 PM - 9:30 PM"],
-                                ["Thursday", "5:00 PM - 9:30 PM"],
-                                ["Friday", "5:00 PM - 9:30 PM"],
-                                ["Saturday", "5:00 PM - 9:30 PM"],
-                                ["Sunday", "5:00 PM - 9:30 PM"],
+                                ["Monday", "5:00 PM - 9:00 PM"],
+                                ["Tuesday", "5:00 PM - 9:00 PM"],
+                                ["Wednesday", "5:00 PM - 9:00 PM"],
+                                ["Thursday", "5:00 PM - 9:00 PM"],
+                                ["Friday", "5:00 PM - 9:00 PM"],
+                                ["Saturday", "5:00 PM - 9:00 PM"],
+                                ["Sunday", "5:00 PM - 9:00 PM"],
                             ].map(([day, hours]) => (
                                 <li key={day} className="flex justify-between">
                                     <span>{day}</span>

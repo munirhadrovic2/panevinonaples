@@ -154,7 +154,7 @@ export const restaurantJsonLd = {
                     "@type": "OpeningHoursSpecification",
                     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
                     opens: "17:00",
-                    closes: "21:30",
+                    closes: "21:00",
                 },
             ],
             acceptsReservations: true,
