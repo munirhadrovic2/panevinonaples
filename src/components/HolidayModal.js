@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { sizedPhoto, srcSetFor } from "@/lib/photoSizes";
 
 /**
  * Holiday popup on the home page: the holiday picture (open on Christmas Eve, Christmas Day,
@@ -62,7 +63,9 @@ export default function HolidayModal() {
                 <a href="tel:+12395148655" data-cta="holiday-popup" className="block overflow-hidden rounded-md shadow-2xl" aria-label="Call (239) 514-8655 to reserve">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src="/images/holidays-popup.jpg"
+                        src={sizedPhoto("/images/holidays-popup.jpg", 828)}
+                        srcSet={srcSetFor("/images/holidays-popup.jpg", [640, 828])}
+                        sizes="(max-width: 552px) calc(100vw - 32px), 520px"
                         width={1080}
                         height={1350}
                         alt="We're open for the holidays: Christmas Eve, Christmas Day, New Year's Eve and New Year's Day. Our busiest days of the year, tables go fast, reserve now: (239) 514-8655"

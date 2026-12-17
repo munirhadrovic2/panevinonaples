@@ -43,3 +43,6 @@ next-env.d.ts
 .open-next
 .wrangler
 .dev.vars
+
+# small copies of the photos, made when the site is built (scripts/optimize-images.mjs)
+/public/_img/

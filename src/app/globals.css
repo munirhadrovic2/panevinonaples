@@ -27,3 +27,99 @@ h1, h2, h3, h4, h5, h6 {
 a {
   @apply text-gray-700 no-underline;
 }
+
+/* The hero's name and tagline slide in from the left (was a script animation, which kept the
+   heading hidden until the page's scripts had run). */
+@keyframes hero-copy-in {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-copy {
+  animation: hero-copy-in 1s ease-out 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy {
+    animation: none;
+  }
+}
+
+/* The hero and the gallery grid. These rules were written inside the components (styled-jsx),
+   which this site only applies once the page's scripts have run: until then the hero had no
+   height, so the page opened on the section below it and then jumped down. Here they arrive with
+   the page. (17 Dec 2026) */
+@font-face {
+  font-family: 'Gambarino-Regular';
+  src: url('/fonts/Gambarino-Regular.woff2') format('woff2'),
+       url('/fonts/Gambarino-Regular.woff') format('woff'),
+       url('/fonts/Gambarino-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+.gambarino-font {
+  font-family: 'Gambarino-Regular', serif;
+}
+
+/* Phone: the hero is at least one screen tall and starts below the fixed header */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+/* From 768px: the hero fills the whole screen, edge to edge */
+@media (min-width: 768px) {
+  .hero-section {
+    width: 100vw;
+    height: 100vh;
+    min-height: 0;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    padding-top: 0;
+  }
+
+  .hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+  }
+}
+
+/* Gallery: photos flow in columns, each keeping its own shape */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1280px) {
+  .masonry-grid {
+    column-count: 4;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  width: 100%;
+}

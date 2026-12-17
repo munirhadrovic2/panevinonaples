@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Contact() {
     return (
         <section className="w-full py-20 bg-white">
@@ -28,6 +30,9 @@ export default function Contact() {
                     <span className="block text-base text-gray-500 mt-1">
                         On Tamiami Trail North in North Naples, minutes from Pelican Bay, Vanderbilt Beach and Park Shore
                     </span>
+                    <Link href="/location" className="mt-2 inline-block text-base font-semibold text-primary underline underline-offset-4">
+                        Location, hours and directions
+                    </Link>
                 </address>
 
                 {/* Full-width Google Map */}

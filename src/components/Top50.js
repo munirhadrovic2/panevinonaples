@@ -1,6 +1,8 @@
 // The 2026 "50 Best Italian Restaurants in Florida" list (Daily Rank Dept.), shown right under the hero
 // as the same picture the social posts use: the tall one on a phone, the wide one on larger screens.
 // The whole picture dials the restaurant, like the holiday picture does.
+import { sizedPhoto, srcSetFor } from "@/lib/photoSizes";
+
 export default function Top50() {
     return (
         <section className="w-full bg-accent py-12 md:py-16" aria-labelledby="top50-title">
@@ -15,9 +17,17 @@ export default function Top50() {
                     className="mx-auto block w-full max-w-md md:max-w-3xl"
                 >
                     <picture>
-                        <source media="(min-width: 768px)" srcSet="/images/social/top50-google.jpg" width="1200" height="900" />
+                        <source
+                            media="(min-width: 768px)"
+                            srcSet={srcSetFor("/images/social/top50-google.jpg", [828, 1200])}
+                            sizes="768px"
+                            width="1200"
+                            height="900"
+                        />
                         <img
-                            src="/images/social/top50-feed.jpg"
+                            src={sizedPhoto("/images/social/top50-feed.jpg", 828)}
+                            srcSet={srcSetFor("/images/social/top50-feed.jpg", [384, 640, 828])}
+                            sizes="(max-width: 480px) calc(100vw - 32px), 448px"
                             alt="One of the 50 Best Italian Restaurants in Florida, Daily Rank Dept. 2026. Thank you to every guest who made it happen. Panevino Ristorante, Naples, since 1994. (239) 514-8655"
                             width="1080"
                             height="1350"

@@ -8,6 +8,7 @@ import Analytics from "@/components/Analytics";
 import ContactClickTracking from "@/components/ContactClickTracking";
 import { Suspense } from 'react';
 import { SITE_URL, SITE_NAME, TITLE_SUFFIX, SHARE_IMAGE_SIZE, restaurantJsonLd } from "@/lib/seo";
+import { GEO } from "@/data/visit";
 
 export const viewport = {
     themeColor: '#8B0000',
@@ -86,8 +87,8 @@ export const metadata = {
     other: {
         'geo.region': 'US-FL',
         'geo.placename': 'Naples',
-        'geo.position': '26.232610877115057;-81.8090155881942',
-        'ICBM': '26.232610877115057, -81.8090155881942',
+        'geo.position': `${GEO.latitude};${GEO.longitude}`,
+        'ICBM': `${GEO.latitude}, ${GEO.longitude}`,
     },
 };
 

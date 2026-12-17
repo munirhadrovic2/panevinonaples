@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { pastaItems, homemadePastaItems } from "@/data/pasta";
 import FoodCard from "@/components/FoodCard";
+import MenuGuide from "@/components/MenuGuide";
+import MenuNav from "@/components/MenuNav";
 
 export default function PastaPage() {
     const [selectedImage, setSelectedImage] = useState(null);
@@ -50,6 +52,10 @@ export default function PastaPage() {
                         </div>
                     </div>
                 </div>
+
+                <MenuGuide page="pasta" />
+
+                <MenuNav current="/pasta" />
 
                 {/* Modal */}
                 {selectedImage && (

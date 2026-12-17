@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { preload } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { sizedPhoto, srcSetFor } from "@/lib/photoSizes";
 
 const heroImages = [
     { src: "/images/hero-1.jpg", alt: "Table set for a celebration at Panevino with wine glasses, red napkins, and chilled champagne" },
@@ -16,7 +18,25 @@ const heroImages = [
     { src: "/images/hero-10.jpg", alt: "Fish fillet with artichokes and sun-dried tomatoes in a lemon butter sauce" },
 ];
 
+// The slide fills the screen. On a phone the photo is cropped to the screen's height, so it is
+// drawn about 1.33 times the screen's height wide (the photos are 4:3); the browser needs that to
+// pick a sharp enough copy.
+const HERO_WIDTHS = [640, 828, 1200, 1920];
+const HERO_SIZES = "(max-width: 767px) 133vh, 100vw";
+const HERO_FALLBACK_WIDTH = 1200;
+const heroSrc = (image) => sizedPhoto(image.src, HERO_FALLBACK_WIDTH);
+
 export default function Hero() {
+    // The first photo and the heading's font are what a visitor sees first: fetch them at once,
+    // before the page's scripts have run.
+    preload(heroSrc(heroImages[0]), {
+        as: "image",
+        imageSrcSet: srcSetFor(heroImages[0].src, HERO_WIDTHS),
+        imageSizes: HERO_SIZES,
+        fetchPriority: "high",
+    });
+    preload("/fonts/Gambarino-Regular.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+
     const [currentImage, setCurrentImage] = useState(0);
     const [isHovered, setIsHovered] = useState(false);
     const [direction, setDirection] = useState(1);
@@ -49,6 +69,14 @@ export default function Hero() {
             return () => clearInterval(interval);
         }
     }, [isHovered, goToNext]);
+
+    // Fetch the next photo while the current one is on screen, so a slide never arrives empty.
+    useEffect(() => {
+        const next = heroImages[(currentImage + 1) % heroImages.length];
+        const image = new window.Image();
+        image.sizes = HERO_SIZES;
+        image.srcset = srcSetFor(next.src, HERO_WIDTHS);
+    }, [currentImage]);
 
     const onTouchStart = (e) => {
         setTouchEnd(null);
@@ -90,59 +118,6 @@ export default function Hero() {
 
     return (
         <>
-            <style jsx>{`
-                @font-face {
-                    font-family: 'Gambarino-Regular';
-                    src: url('/fonts/Gambarino-Regular.woff2') format('woff2'),
-                         url('/fonts/Gambarino-Regular.woff') format('woff'),
-                         url('/fonts/Gambarino-Regular.ttf') format('truetype');
-                    font-weight: 400;
-                    font-display: swap;
-                    font-style: normal;
-                }
-                .gambarino-font {
-                    font-family: 'Gambarino-Regular', serif;
-                }
-                /* Full-width and full-height hero on desktop */
-                @media (min-width: 768px) {
-                    .hero-section {
-                        position: relative;
-                        width: 100vw;
-                        height: 100vh;
-                        left: 50%;
-                        right: 50%;
-                        margin-left: -50vw;
-                        margin-right: -50vw;
-                        padding-top: 0;
-                    }
-                    /* Hero slide background behavior - full cover on desktop */
-                    .hero-slide {
-                        position: absolute;
-                        top: 0;
-                        left: 0;
-                        width: 100vw;
-                        height: 100vh;
-                        background-size: cover !important;
-                        background-position: center !important;
-                        background-repeat: no-repeat !important;
-                    }
-                }
-                /* Mobile styles */
-                @media (max-width: 767px) {
-                    .hero-section {
-                        position: relative;
-                        width: 100%;
-                        min-height: 100vh;
-                        padding-top: 80px;
-                    }
-                    /* On mobile, keep image height at 100% to reduce zoom */
-                    .hero-slide {
-                        background-size: auto 100%;
-                        background-position: center center;
-                        background-repeat: no-repeat;
-                    }
-                }
-            `}</style>
             <section
                 className="hero-section flex items-start justify-center overflow-hidden bg-black"
                 onMouseEnter={() => setIsHovered(true)}
@@ -169,7 +144,10 @@ export default function Hero() {
                         style={{ zIndex: 1 }}
                     >
                         <img
-                            src={heroImages[currentImage].src}
+                            src={heroSrc(heroImages[currentImage])}
+                            srcSet={srcSetFor(heroImages[currentImage].src, HERO_WIDTHS)}
+                            sizes={HERO_SIZES}
+                            fetchPriority={currentImage === 0 ? "high" : "auto"}
                             alt={heroImages[currentImage].alt}
                             className="w-full h-full object-cover"
                             style={{ width: '100vw', height: '100vh' }}
@@ -215,12 +193,8 @@ export default function Hero() {
                 </button>
 
                 {/* Bottom Left Text - Panevino Ristorante */}
-                <motion.div
-                    initial={{ opacity: 0, x: -40 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 1, delay: 0.3 }}
-                    className="absolute bottom-24 sm:bottom-8 left-4 sm:left-8 z-20 max-w-[90%] pb-2 sm:pb-0 pointer-events-none"
-                >
+                {/* Slides in with CSS (globals.css), so the name shows before the page's scripts have run */}
+                <div className="hero-copy absolute bottom-24 sm:bottom-8 left-4 sm:left-8 z-20 max-w-[90%] pb-2 sm:pb-0 pointer-events-none">
                     <h1 className="gambarino-font text-7xl md:text-9xl text-white leading-none" style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3)' }}>
                         Panevino<br />Ristorante
                     </h1>
@@ -243,7 +217,7 @@ export default function Hero() {
                             />
                         ))}
                     </div>
-                </motion.div>
+                </div>
             </section>
 
             {/* Mobile Sticky Button Bar */}

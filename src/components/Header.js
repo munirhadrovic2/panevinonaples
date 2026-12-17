@@ -101,6 +101,8 @@ export default function Header() {
                 {/* Mobile Hamburger Button */}
                 <button
                     id="menu-button"
+                    aria-label={menuOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={menuOpen}
                     onClick={() => setMenuOpen(!menuOpen)}
                     className="md:hidden text-gray-700 hover:text-red-700 focus:outline-none text-2xl"
                 >
@@ -132,6 +134,7 @@ export default function Header() {
                         />
                     </Link>
                     <button
+                        aria-label="Close menu"
                         onClick={() => setMenuOpen(false)}
                         className="text-gray-700 hover:text-red-700 text-2xl"
                     >

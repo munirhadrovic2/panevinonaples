@@ -5,6 +5,7 @@ import { chickenItems, vealItems, parmigianaItems } from "@/data/pollo";
 import { seafoodItems } from "@/data/seafood";
 import { specialsItems } from "@/data/specials";
 import { awardNames } from "@/data/awards";
+import { ADDRESS, GEO, OPENS, CLOSES, DAYS, PHONE_INTERNATIONAL, MAP_LISTING_URL } from "@/data/visit";
 
 export const SITE_URL = "https://panevinonaples.com";
 export const SITE_NAME = "Panevino Ristorante Naples";
@@ -127,34 +128,36 @@ export const restaurantJsonLd = {
             url: absoluteUrl("/"),
             logo: absoluteUrl("/images/logo.png"),
             image: [absoluteUrl("/images/hero-2.jpg"), absoluteUrl("/images/guests.jpg")],
-            telephone: "+1-239-514-8655",
+            telephone: PHONE_INTERNATIONAL,
             priceRange: "$$",
             servesCuisine: ["Italian", "Northern Italian", "Seafood", "Pasta"],
             address: {
                 "@type": "PostalAddress",
-                streetAddress: "8853 Tamiami Trail N",
-                addressLocality: "Naples",
-                addressRegion: "FL",
-                postalCode: "34108",
-                addressCountry: "US",
+                streetAddress: ADDRESS.street,
+                addressLocality: ADDRESS.city,
+                addressRegion: ADDRESS.state,
+                postalCode: ADDRESS.zip,
+                addressCountry: ADDRESS.country,
             },
             geo: {
                 "@type": "GeoCoordinates",
-                latitude: 26.232610877115057,
-                longitude: -81.8090155881942,
+                // The Google Business Profile's own pin. Until 17 Dec 2026 this was the centre of the
+                // embedded map's view, a point about 1.2 miles south of the restaurant.
+                latitude: GEO.latitude,
+                longitude: GEO.longitude,
             },
             // Google Business Profile listing (CID from the embedded map)
-            hasMap: "https://maps.google.com/?cid=17519805545719840168",
-            areaServed: ["North Naples", "Naples", "Pelican Bay", "Vanderbilt Beach", "Park Shore"].map((name) => ({
+            hasMap: MAP_LISTING_URL,
+            areaServed: ["North Naples", "Naples", "Pelican Bay", "Vanderbilt Beach", "Naples Park", "Park Shore"].map((name) => ({
                 "@type": "Place",
                 name,
             })),
             openingHoursSpecification: [
                 {
                     "@type": "OpeningHoursSpecification",
-                    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                    opens: "17:00",
-                    closes: "21:00",
+                    dayOfWeek: DAYS,
+                    opens: OPENS,
+                    closes: CLOSES,
                 },
             ],
             acceptsReservations: true,
@@ -211,5 +214,26 @@ export function pageMetadata({ title, description, path, image, imageAlt }) {
             description,
             images: [{ url: image, ...SHARE_IMAGE_SIZE, alt: imageAlt }],
         },
+    };
+}
+
+// A written page (not a menu): who published it and what it is about, plus its place in the site.
+export function articleJsonLd({ headline, description, path, image, breadcrumbName }) {
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": absoluteUrl(`${path}#article`),
+                headline,
+                description,
+                image: absoluteUrl(image),
+                mainEntityOfPage: absoluteUrl(path),
+                inLanguage: "en-US",
+                author: { "@id": RESTAURANT_ID },
+                publisher: { "@id": RESTAURANT_ID },
+            },
+            breadcrumbSchema(breadcrumbName, path),
+        ],
     };
 }

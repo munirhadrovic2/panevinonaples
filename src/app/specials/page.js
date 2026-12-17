@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { specialsItems } from "@/data/specials";
 import FoodCard from "@/components/FoodCard";
+import MenuGuide from "@/components/MenuGuide";
+import MenuNav from "@/components/MenuNav";
 
 export default function SpecialsPage() {
     const [selectedImage, setSelectedImage] = useState(null);
@@ -34,6 +36,10 @@ export default function SpecialsPage() {
                         <FoodCard key={index} item={item} onClick={() => openModal(item.image)} />
                     ))}
                 </div>
+
+                <MenuGuide page="specials" />
+
+                <MenuNav current="/specials" />
 
                 {/* Modal */}
                 {selectedImage && (

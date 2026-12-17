@@ -111,17 +111,17 @@ export const specialsItems = [
     },
     {
         title: "VEAL CHOP PANEVINO",
-        description: "regular veal chop pounded, breaded, topped with aspagus melted mozzarella, grano padano and sauteed in white wine lemon sauce",
+        description: "regular veal chop pounded, breaded, topped with asparagus, melted mozzarella, grana padano and sauteed in white wine lemon sauce",
         image: "/images/specials/veal-chop-panevino.jpg",
     },
     {
         title: "SALMON MR SMITH STYLE",
-        description: "bad of spinach, capers, and white wine lemon sauce",
+        description: "bed of spinach, capers, and white wine lemon sauce",
         image: "/images/specials/salmon-picata.jpg",
     },
     {
         title: "MANSON FISH STYLE",
-        description: "bad of spinach, topped with grilled sliced tomato in picata sauce",
+        description: "bed of spinach, topped with grilled sliced tomato in picata sauce",
         image: "/images/specials/manson-fish.jpg",
     },
 ];

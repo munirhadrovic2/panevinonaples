@@ -1,7 +1,7 @@
 export const saladItems = [
     {
         title: "CESAR",
-        description: "traditional ceasar salad",
+        description: "traditional caesar salad",
         price: "$13.95",
         image: "/images/salad/cesare.jpg", // Make sure this file exists
     },
@@ -13,7 +13,7 @@ export const saladItems = [
     },
     {
         title: "SPINACH SALAD",
-        description: "with mushrooms and bacon, balsamic vinagratte",
+        description: "with mushrooms and bacon, balsamic vinaigrette",
         price: "$13.95",
         image: "/images/salad/spinach.jpg",
     },
@@ -25,7 +25,7 @@ export const saladItems = [
     },
     {
         title: "BURATTA SALAD",
-        description: "buratta cheese with cherry tomato and vinegrette glaze",
+        description: "buratta cheese with cherry tomato and vinaigrette glaze",
         price: "$16.95",
         image: "/images/salad/buratta.jpg",
     },

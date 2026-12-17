@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ADDRESS_LINE, PHONE_DISPLAY, PHONE_HREF, DAYS, HOURS_LABEL } from "@/data/visit";
 
 export default function Footer() {
     return (
@@ -28,7 +29,9 @@ export default function Footer() {
                                 width="340"
                                 height="140"
                                 title="Panevino Ristorante Naples on Facebook"
-                                style={{ border: 'none', overflow: 'hidden', borderRadius: '0.5rem' }}
+                                loading="lazy"
+                                // maxWidth: the box is 340 px wide and made a phone's page scroll sideways by 5 px
+                                style={{ border: 'none', overflow: 'hidden', borderRadius: '0.5rem', maxWidth: '100%' }}
                                 allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                             />
 
@@ -44,10 +47,10 @@ export default function Footer() {
                     <div>
                         <h3 className="text-2xl font-bold text-primary mb-6">Contact</h3>
                         <address className="not-italic">
-                            8853 Tamiami Trail N, Naples, FL 34108
+                            {ADDRESS_LINE}
                         </address>
                         <p className="mb-2">
-                            <a href="tel:2395148655" data-cta="footer" className="underline hover:text-primary" aria-label="Call Panevino Ristorante Naples at 239-514-8655">(239) 514-8655</a>
+                            <a href={PHONE_HREF} data-cta="footer" className="underline hover:text-primary" aria-label="Call Panevino Ristorante Naples at 239-514-8655">{PHONE_DISPLAY}</a>
                         </p>
                     </div>
 
@@ -55,18 +58,10 @@ export default function Footer() {
                     <div>
                         <h3 className="text-2xl font-bold text-primary mb-6">Opening Hours</h3>
                         <ul className="space-y-2">
-                            {[
-                                ["Monday", "5:00 PM - 9:00 PM"],
-                                ["Tuesday", "5:00 PM - 9:00 PM"],
-                                ["Wednesday", "5:00 PM - 9:00 PM"],
-                                ["Thursday", "5:00 PM - 9:00 PM"],
-                                ["Friday", "5:00 PM - 9:00 PM"],
-                                ["Saturday", "5:00 PM - 9:00 PM"],
-                                ["Sunday", "5:00 PM - 9:00 PM"],
-                            ].map(([day, hours]) => (
+                            {DAYS.map((day) => (
                                 <li key={day} className="flex justify-between">
                                     <span>{day}</span>
-                                    <span>{hours}</span>
+                                    <span>{HOURS_LABEL}</span>
                                 </li>
                             ))}
                         </ul>
@@ -80,6 +75,8 @@ export default function Footer() {
                         { title: "About", href: "/#about" },
                         { title: "Menu", href: "/#menu" },
                         { title: "Gallery", href: "/gallery" },
+                        { title: "Location & Hours", href: "/location" },
+                        { title: "Northern Italian Cuisine", href: "/northern-italian-cuisine" },
                         { title: "Contact", href: "/#contact" },
                     ].map((link) => (
                         <Link key={link.title} href={link.href} className="hover:text-primary">
@@ -94,7 +91,7 @@ export default function Footer() {
                 </div>
 
                 {/* Powered By */}
-                <div className="text-center text-xs text-gray-400 mt-3 tracking-wide">
+                <div className="text-center text-xs text-gray-600 mt-3 tracking-wide">
                     Powered by{" "}
                     <a
                         href="https://www.metronoms.com/?utm_source=panevinonaples.com&utm_medium=referral&utm_campaign=powered_by"

@@ -2,9 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { awards, awardAlt } from "@/data/awards";
 
 const firstAwardYear = Math.min(...awards.map((award) => award.year));
+const GURU_BADGE_CSS = "https://awards.infcdn.net/sq5_n.css";
+// Links inside the story's text (the same words were bold before; a link keeps them bold)
+const TEXT_LINK = "font-bold text-primary underline underline-offset-4";
 
 function AwardTile({ award, onOpen }) {
     return (
@@ -32,6 +36,16 @@ function AwardTile({ award, onOpen }) {
 export default function Awards() {
     const [selectedAward, setSelectedAward] = useState(null);
 
+    // The Restaurant Guru badge's own stylesheet (and the font it pulls in) is added after the page
+    // is up. As a <link> in the page it held back everything below it; the badge is far down the page.
+    useEffect(() => {
+        if (document.querySelector(`link[href="${GURU_BADGE_CSS}"]`)) return;
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = GURU_BADGE_CSS;
+        document.head.appendChild(link);
+    }, []);
+
     useEffect(() => {
         if (!selectedAward) return;
         const closeOnEscape = (e) => e.key === "Escape" && setSelectedAward(null);
@@ -58,7 +72,7 @@ export default function Awards() {
                                 How it all came to be...
                             </p>
                             <p className="text-lg text-secondary leading-relaxed mb-4">
-                                The <strong>Naples</strong> area dining scene is better than ever. <strong>Panevino</strong> is a family-owned <strong>Northern Italian Restaurant</strong> serving <strong>North Naples</strong> since 1994.
+                                The <strong>Naples</strong> area dining scene is better than ever. <strong>Panevino</strong> is a family-owned <Link href="/northern-italian-cuisine" className={TEXT_LINK}>Northern Italian Restaurant</Link> serving <Link href="/location" className={TEXT_LINK}>North Naples</Link> since 1994.
                             </p>
                             <blockquote className="border-l-4 border-primary pl-4 italic text-secondary">
                                 One of our reviews: &quot;I have never eaten better Italian food, especially Chicken Scarparello.&quot;
@@ -184,7 +198,6 @@ export default function Awards() {
                                 {/* Restaurant Guru Badge */}
                                 <div className="w-[180px] bg-white rounded shadow-md flex items-center justify-center overflow-hidden p-4">
                                     <>
-                                        <link href="https://awards.infcdn.net/sq5_n.css" rel="stylesheet" />
                                         <div
                                             id="rest_sq5"
                                             onClick={(event) => {

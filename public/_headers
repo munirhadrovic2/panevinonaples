@@ -1,0 +1,19 @@
+# How long a visitor's browser keeps the site's files (Cloudflare reads this file for static files).
+# Before this file every file was checked again on each visit.
+
+# Built code and styles: the file name changes whenever the content does.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Small copies of the photos (made at build). A replaced photo under the same name shows within 30 days.
+/_img/*
+  Cache-Control: public, max-age=2592000
+
+/images/*
+  Cache-Control: public, max-age=604800
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon/*
+  Cache-Control: public, max-age=604800
