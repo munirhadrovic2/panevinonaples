@@ -76,6 +76,7 @@ export default function Footer() {
                         { title: "Menu", href: "/#menu" },
                         { title: "Gallery", href: "/gallery" },
                         { title: "Location & Hours", href: "/location" },
+                        { title: "Private Dining", href: "/private-dining" },
                         { title: "Northern Italian Cuisine", href: "/northern-italian-cuisine" },
                         { title: "Contact", href: "/#contact" },
                     ].map((link) => (

@@ -20,6 +20,12 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: 'https://panevinonaples.com/private-dining',
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: 'https://panevinonaples.com/northern-italian-cuisine',
       lastModified: now,
       changeFrequency: 'monthly',

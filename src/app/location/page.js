@@ -6,6 +6,7 @@ import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { MENU_LINKS } from "@/data/menuLinks";
 import { awards } from "@/data/awards";
 import { galleryImageAlt } from "@/data/gallery";
+import { NEARBY } from "@/data/nearby";
 import {
     ADDRESS_LINE,
     PHONE_DISPLAY,
@@ -31,54 +32,6 @@ export const metadata = pageMetadata({
 
 const HOURS_TEXT = HOURS_LABEL.replace(" - ", " to ");
 const FIRST_AWARD_YEAR = Math.min(...awards.map((award) => award.year));
-
-// Driving distances from the restaurant, from open map data (17 Dec 2026), rounded.
-// Three places a group (six in the last), so every row of cards is full.
-const NEARBY = [
-    {
-        title: "Neighborhoods",
-        places: [
-            { name: "Naples Park", distance: "Under 2 miles" },
-            { name: "Pelican Bay", distance: "Under 3 miles" },
-            { name: "Park Shore", distance: "About 4 miles" },
-        ],
-    },
-    {
-        title: "Beaches and parks",
-        places: [
-            { name: "Vanderbilt Beach", distance: "Under 2 miles" },
-            { name: "Clam Pass Park", distance: "About 3 miles" },
-            { name: "Delnor-Wiggins Pass State Park", distance: "About 4 miles" },
-        ],
-    },
-    {
-        title: "Shopping and the arts",
-        places: [
-            { name: "Mercato", distance: "About half a mile" },
-            { name: "Waterside Shops", distance: "About 3 miles" },
-            { name: "Artis—Naples and The Baker Museum", distance: "About 3 miles" },
-        ],
-    },
-    {
-        title: "Hotels and resorts",
-        places: [
-            { name: "The Ritz-Carlton, Naples", distance: "Under 2 miles" },
-            { name: "LaPlaya Beach & Golf Resort", distance: "About 2 miles" },
-            { name: "Naples Grande Beach Resort", distance: "About 3.5 miles" },
-        ],
-    },
-    {
-        title: "Farther away",
-        places: [
-            { name: "Fifth Avenue South and Old Naples", distance: "About 8 miles" },
-            { name: "Bonita Springs", distance: "About 8 miles" },
-            { name: "Estero", distance: "About 14 miles" },
-            { name: "Marco Island", distance: "About 25 miles" },
-            { name: "Cape Coral", distance: "About 27 miles" },
-            { name: "Fort Myers", distance: "About 29 miles" },
-        ],
-    },
-];
 
 // From the gallery: the dining room, the room dressed for the holidays, the patio
 const PHOTOS = ["inside1.jpg", "inside5.jpg", "inside3.jpg"];
@@ -118,6 +71,18 @@ const QUESTIONS = [
     {
         question: "How do I reserve a table?",
         answer: <>Reservations are taken by phone at {callLink}.</>,
+    },
+    {
+        question: "Do you host private dinners?",
+        answer: (
+            <>
+                Yes.{" "}
+                <Link href="/private-dining" className={TEXT_LINK}>
+                    Read about private dining
+                </Link>
+                , or call {callLink}.
+            </>
+        ),
     },
     {
         question: "What kind of food do you serve?",
