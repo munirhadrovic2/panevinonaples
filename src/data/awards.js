@@ -3,6 +3,8 @@
 // so adding a badge here is all it takes. Keep `name` identical across years
 // for recurring awards so they merge into one schema entry.
 export const awards = [
+    // The published list itself, with Panevino's line marked (owner, 18 Dec 2026).
+    { src: "/images/awards/top50-florida-2026.jpg", name: "Daily Rank Dept. 50 Best Italian Restaurants in Florida", year: 2026 },
     { src: "/images/awards/award-google-2025.png", name: "BusinessRate Top 3 Italian Restaurants in Naples", year: 2025 },
     { src: "/images/awards/2025.png", name: "Restaurant Guru Recommended", year: 2025 },
     { src: "/images/awards/2024-2.jpeg", name: "Naples Award Program Business Hall of Fame", year: 2024 },
