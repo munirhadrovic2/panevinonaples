@@ -45,6 +45,37 @@ a {
   }
 }
 
+/* The small line of the hero's heading, above the name: what the place is. One line on every
+   screen from 360px wide; the shadow keeps it readable on a bright photo. No margin under it:
+   the name's line box has empty space above its capitals, which makes the gap (about 14px on a
+   phone, 23px from 768px). */
+.hero-kicker {
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8), 0 0 14px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 768px) {
+  .hero-kicker {
+    font-size: 1.125rem;
+    letter-spacing: 0.2em;
+  }
+}
+
+/* The hero's arrows: at the middle of the screen, or higher when the text below reaches up to
+   there (100% is the band above the text; the arrow keeps 16px clear of it), but never under
+   the header. */
+.hero-arrow {
+  top: max(9.5rem, min(50vh, calc(100% - 2.75rem)));
+}
+
+@media (min-width: 768px) {
+  .hero-arrow {
+    top: max(10.5rem, min(50vh, calc(100% - 3.75rem)));
+  }
+}
+
 /* The hero and the gallery grid. These rules were written inside the components (styled-jsx),
    which this site only applies once the page's scripts have run: until then the hero had no
    height, so the page opened on the section below it and then jumped down. Here they arrive with

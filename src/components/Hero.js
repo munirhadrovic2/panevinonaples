@@ -156,66 +156,80 @@ export default function Hero() {
                     </motion.div>
                 </AnimatePresence>
 
-                {/* Left Arrow */}
-                <button
-                    onClick={goToPrevious}
-                    className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 bg-white/20 backdrop-blur-sm text-white p-3 md:p-5 rounded-full shadow-lg"
-                    aria-label="Previous slide"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-8 w-8 md:h-12 md:w-12"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2.5}
-                    >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                    </svg>
-                </button>
+                {/* Over the photo: the arrows in the band above the text, then the text. The arrows sit at
+                    the middle of the screen as before and move up only when the text reaches that high
+                    (short laptop and phone screens), so they never cover the heading. */}
+                <div className="absolute inset-0 z-20 flex flex-col pointer-events-none">
+                    <div className="relative flex-1 min-h-0">
+                        {/* Left Arrow */}
+                        <button
+                            onClick={goToPrevious}
+                            className="hero-arrow absolute left-4 md:left-8 -translate-y-1/2 pointer-events-auto bg-white/20 backdrop-blur-sm text-white p-3 md:p-5 rounded-full shadow-lg"
+                            aria-label="Previous slide"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-8 w-8 md:h-12 md:w-12"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={2.5}
+                            >
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                        </button>
 
-                {/* Right Arrow */}
-                <button
-                    onClick={goToNext}
-                    className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 bg-white/20 backdrop-blur-sm text-white p-3 md:p-5 rounded-full shadow-lg"
-                    aria-label="Next slide"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-8 w-8 md:h-12 md:w-12"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2.5}
-                    >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                </button>
+                        {/* Right Arrow */}
+                        <button
+                            onClick={goToNext}
+                            className="hero-arrow absolute right-4 md:right-8 -translate-y-1/2 pointer-events-auto bg-white/20 backdrop-blur-sm text-white p-3 md:p-5 rounded-full shadow-lg"
+                            aria-label="Next slide"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-8 w-8 md:h-12 md:w-12"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={2.5}
+                            >
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
 
-                {/* Bottom Left Text - Panevino Ristorante */}
-                {/* Slides in with CSS (globals.css), so the name shows before the page's scripts have run */}
-                <div className="hero-copy absolute bottom-24 sm:bottom-8 left-4 sm:left-8 z-20 max-w-[90%] pb-2 sm:pb-0 pointer-events-none">
-                    <h1 className="gambarino-font text-7xl md:text-9xl text-white leading-none" style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3)' }}>
-                        Panevino<br />Ristorante
-                    </h1>
-                    <p className="gambarino-font text-3xl md:text-5xl text-white mt-2 font-medium" style={{ textShadow: '2px 2px 6px rgba(0, 0, 0, 0.5)' }}>
-                        A Taste of Italy in the Heart of Naples, since 1994
-                    </p>
+                    {/* Bottom Left Text - Panevino Ristorante */}
+                    {/* Slides in with CSS (globals.css), so the name shows before the page's scripts have run */}
+                    <div className="hero-copy self-start ml-4 sm:ml-8 mb-24 sm:mb-8 max-w-[90%] pb-2 sm:pb-0">
+                        {/* One heading: what the place is (small line) and its name (the wordmark). A search
+                            engine reads both; the name alone said nothing about Italian food or Naples. */}
+                        <h1 className="text-white">
+                            <span className="hero-kicker block font-semibold uppercase">
+                                Italian restaurant in North Naples
+                            </span>{" "}
+                            <span className="gambarino-font block text-7xl md:text-9xl leading-none" style={{ textShadow: '2px 2px 4px rgba(0, 0, 0, 0.3)' }}>
+                                Panevino <br />Ristorante
+                            </span>
+                        </h1>
+                        <p className="gambarino-font text-3xl md:text-5xl text-white mt-2 font-medium" style={{ textShadow: '2px 2px 6px rgba(0, 0, 0, 0.5)' }}>
+                            A Taste of Italy in the Heart of Naples, since 1994
+                        </p>
 
-                    {/* Slide Indicators */}
-                    <div className="flex gap-3 mt-4 pointer-events-auto">
-                        {heroImages.map((_, index) => (
-                            <button
-                                key={index}
-                                onClick={() => goToSlide(index)}
-                                className={`transition-all duration-300 rounded-full ${
-                                    index === currentImage
-                                        ? 'bg-white w-12 h-3'
-                                        : 'bg-white/50 hover:bg-white/75 w-3 h-3'
-                                }`}
-                                aria-label={`Go to slide ${index + 1}`}
-                            />
-                        ))}
+                        {/* Slide Indicators */}
+                        <div className="flex gap-3 mt-4 pointer-events-auto">
+                            {heroImages.map((_, index) => (
+                                <button
+                                    key={index}
+                                    onClick={() => goToSlide(index)}
+                                    className={`transition-all duration-300 rounded-full ${
+                                        index === currentImage
+                                            ? 'bg-white w-12 h-3'
+                                            : 'bg-white/50 hover:bg-white/75 w-3 h-3'
+                                    }`}
+                                    aria-label={`Go to slide ${index + 1}`}
+                                />
+                            ))}
+                        </div>
                     </div>
                 </div>
             </section>

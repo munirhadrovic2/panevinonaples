@@ -66,7 +66,7 @@ export default function Awards() {
                                 Award-winning since {firstAwardYear}
                             </p>
                             <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-                                The Best Italian Restaurant in Naples, Florida <span className="font-extrabold">To Dine</span>
+                                A Northern Italian Restaurant in Naples, Florida <span className="font-extrabold">Since 1994</span>
                             </h2>
                             <p className="text-lg text-secondary leading-relaxed mb-4">
                                 How it all came to be...
