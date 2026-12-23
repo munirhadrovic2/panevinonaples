@@ -14,6 +14,7 @@ const galleryAlt = {
     "Sal_and_guests1-705x553.jpg": "Restaurant owner Sal with guests in the holiday-decorated dining room",
     "a7cc3d7e-6aae-4db8-98de-86677824e84f.jpeg": "Family blowing out candles on a chocolate birthday cake at the table",
     "b9f88da0-7bcc-49fc-b525-3e273a7fc0f0.jpeg": "Packed dining room full of guests celebrating a birthday party",
+    "businessrate-letter-2026.jpg": "Letter from BusinessRate: Panevino Ristorante Naples earned a Top 3 of 2026 award in the Italian Restaurant category for Naples, 34108",
     "cbbc7aa1-09e9-4cbe-8337-1ff6cdb42fb6.jpeg": "Large group of family and friends posing around a table for a celebration",
     "guest-with-welcome-chef.jpg": "Man with his arm around the chef statue that holds the welcome sign at Panevino's entrance",
     "img.png": "Owner Sal with guests posing in the garland-decorated dining room",
