@@ -15,6 +15,7 @@ const galleryAlt = {
     "a7cc3d7e-6aae-4db8-98de-86677824e84f.jpeg": "Family blowing out candles on a chocolate birthday cake at the table",
     "b9f88da0-7bcc-49fc-b525-3e273a7fc0f0.jpeg": "Packed dining room full of guests celebrating a birthday party",
     "cbbc7aa1-09e9-4cbe-8337-1ff6cdb42fb6.jpeg": "Large group of family and friends posing around a table for a celebration",
+    "guest-with-welcome-chef.jpg": "Man with his arm around the chef statue that holds the welcome sign at Panevino's entrance",
     "img.png": "Owner Sal with guests posing in the garland-decorated dining room",
     "img_1.png": "Two men posing with a signed Michael Bolton CD near wine bottles",
     "img_2.png": "Dining room at Panevino with white and red tablecloths and blue pendant lights",

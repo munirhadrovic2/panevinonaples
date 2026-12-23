@@ -127,12 +127,13 @@ export default function Gallery({ images }) {
                         className="relative max-w-4xl w-full p-4"
                         onClick={(e) => e.stopPropagation()}
                     >
+                        {/* Never taller than the screen, so a tall photo shows whole and the close button stays in view */}
                         <Image
                             src={selectedImage}
                             alt={galleryImageAlt(selectedImage.split("/").pop())}
                             width={1200}
                             height={800}
-                            className="object-contain rounded-lg w-full h-auto"
+                            className="object-contain rounded-lg w-full h-auto max-h-[calc(100vh-2rem)]"
                         />
                         <button
                             onClick={() => setSelectedImage(null)}
