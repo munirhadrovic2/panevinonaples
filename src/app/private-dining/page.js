@@ -53,7 +53,7 @@ const COURSES = [
         dishes: [
             onMenu(homemadePastaItems, "GNOCCHI PESTO", "Gnocchi Pesto", "/pasta"),
             onMenu(homemadePastaItems, "LASAGNA ALLA PANEVINO", "Lasagna alla Panevino", "/pasta"),
-            onMenu(homemadePastaItems, "FETTUCCINE DI CHEF ALFREDO", "Fettuccine di Chef Alfredo", "/pasta"),
+            onMenu(homemadePastaItems, "FETTUCCINE DELLO CHEF ALFREDO", "Fettuccine dello Chef Alfredo", "/pasta"),
             onMenu(homemadePastaItems, "CHEESE RAVIOLI", "Cheese Ravioli", "/pasta"),
         ],
     },
@@ -64,7 +64,7 @@ const COURSES = [
             onMenu(chickenItems, "POLLO PICCATA", "Pollo Piccata", "/pollo"),
             onMenu(chickenItems, "POLLO FRANCESE", "Pollo Francese", "/pollo"),
             onMenu(vealItems, "VEAL MARSALA", "Veal Marsala", "/pollo"),
-            onMenu(vealItems, "COSTOLETTA DI VITELO ROYALE", "Costoletta di Vitelo Royale", "/pollo"),
+            onMenu(vealItems, "COSTOLETTA DI VITELLO ROYALE", "Costoletta di Vitello Royale", "/pollo"),
         ],
     },
     {

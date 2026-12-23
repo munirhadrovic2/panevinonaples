@@ -1,7 +1,7 @@
 export const chickenItems = [
     {
         title: "POLLO PAILLARD",
-        description: "grilled chicken, paillard topped with tricolor salad",
+        description: "grilled chicken on a bed of tricolor salad",
         price: "$29.95",
         image: "/images/pollo/paillarde.jpg",
     },
@@ -25,13 +25,13 @@ export const chickenItems = [
     },
     {
         title: "POLLO CARDINALE",
-        description: "chicken topped with roasted peppers, melted mozzarella and mushrooms brown sauce",
+        description: "chicken topped with roasted peppers, melted mozzarella and mushroom brown sauce",
         price: "$34.95",
         image: "/images/pollo/cardinale.jpg",
     },
     {
-        title: "POLLO CAPRICCIOSA",
-        description: "breaded chicken topped with mix salad, chopped tomato, mozzarella, fresh squeeze lemon juice, extra virgin olive oil",
+        title: "POLLO CAPRICCIOSO",
+        description: "breaded chicken topped with mix salad, chopped tomato, mozzarella, fresh squeezed lemon juice, extra virgin oil",
         price: "$32.95",
         image: "/images/pollo/pollo-caprocciosa.jpg",
     },
@@ -49,7 +49,7 @@ export const chickenItems = [
     },
     {
         title: "POLLO CACCIATORE",
-        description: "chunks of chicken sautéed with mushrooms, peppers, onions and lite tomato sauce served over pasta",
+        description: "chunks of chicken sautéed with mushrooms, peppers, onions and light tomato sauce served over pasta",
         price: "$34.95",
         image: "/images/pollo/cacciatore.jpg",
     },
@@ -93,25 +93,25 @@ export const vealItems = [
         image: "/images/pollo/champagne.jpg",
     },
     {
-        title: "VEAL SALTIMBOCA",
+        title: "VEAL SALTIMBOCCA",
         description: "veal scaloppine, mushrooms, prosciutto, spinach and white wine",
         price: "$38.95",
         image: "/images/pollo/saltimbocca.jpg",
     },
     {
         title: "VEAL FRANCESE",
-        description: "veal scaloppine dipped in the eggs and sautéed in lemon white wine sauce",
+        description: "veal scaloppine dipped in the eggs and sautéed with lemon white wine sauce",
         price: "$38.95",
         image: "/images/pollo/vitello-francese.jpg",
     },
     {
-        title: "COSTOLETTA DI VITELO ROYALE",
+        title: "COSTOLETTA DI VITELLO ROYALE",
         description: "grilled veal chop with asparagus, mushrooms and barolo wine sauce",
         price: "$52.95",
         image: "/images/pollo/royale.jpg",
     },
     {
-        title: "VEAL SORENTINO",
+        title: "VEAL SORRENTINO",
         description: "veal topped with prosciutto, eggplant, mozzarella, white wine sauce",
         price: "$38.95",
         image: "/images/pollo/sorrentino.jpg",
@@ -145,7 +145,7 @@ export const parmigianaItems = [
     },
     {
         title: "SHRIMP PARMIGIANA",
-        description: "breaded shrimps with tomato sauce, melted mozzarella on top, served with pasta marinara",
+        description: "breaded shrimp with tomato sauce, melted mozzarella on top, served with pasta marinara",
         price: "$37.95",
         image: "/images/pollo/shrimp.jpg",
     },

@@ -105,8 +105,8 @@ export const specialsItems = [
         image: "/images/specials/lobster-tail.jpg",
     },
     {
-        title: "BRONZINO",
-        description: "Bronzino is butterflied Italian fish. It's served plain grilled with chopped garlic, squeezed lemon juice and virgin olive oil on top",
+        title: "BRANZINO",
+        description: "Branzino is butterflied Italian fish. It's served plain grilled with chopped garlic, squeezed lemon juice and virgin olive oil on top",
         image: "/images/specials/bronzino.jpg",
     },
     {

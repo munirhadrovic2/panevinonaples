@@ -1,7 +1,7 @@
 export const saladItems = [
     {
         title: "CESAR",
-        description: "traditional caesar salad",
+        description: "traditional Caesar salad",
         price: "$15.95",
         image: "/images/salad/cesare.jpg", // Make sure this file exists
     },
@@ -19,13 +19,13 @@ export const saladItems = [
     },
     {
         title: "RUGHETTA SALAD",
-        description: "arugula, tomatoes and shaved parmigiano, balsamic",
+        description: "arugula, tomatoes and shaved parmigiano, balsamic vinaigrette",
         price: "$16.95",
         image: "/images/salad/rughetta.jpg",
     },
     {
-        title: "BURATTA SALAD",
-        description: "buratta cheese with cherry tomato and vinaigrette glaze",
+        title: "BURRATA SALAD",
+        description: "burrata cheese with cherry tomato and vinaigrette glaze",
         price: "$18.95",
         image: "/images/salad/buratta.jpg",
     },
@@ -37,19 +37,19 @@ export const saladItems = [
     },
     {
         title: "BRESAOLA",
-        description: "thin sliced dry smoked filet mignon with arugula shaved parmigiana cheese",
+        description: "thin sliced dry smoked filet mignon with arugula, shaved parmigiano cheese",
         price: "$17.95",
         image: "/images/antipasti/bresola.jpg",
     },
     {
-        title: "PROSCIUTTO MELON",
+        title: "PROSCIUTTO E MELONE",
         description: "fresh, ripe melon with sliced prosciutto on top",
         price: "$16.95",
         image: "/images/antipasti/prosciutto-melon.jpg",
     },
     {
         title: "CARPACCIO",
-        description: "thin sliced raw filet mignon with arugula, shaved parmigiana cheese",
+        description: "thin sliced raw filet mignon with arugula, shaved parmigiano cheese",
         price: "$18.95",
         image: "/images/antipasti/carpaccio.jpg",
     },

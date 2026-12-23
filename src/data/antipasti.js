@@ -13,7 +13,7 @@ export const hotItems = [
     },
     {
         image: "/images/antipasti/cozze-alla-arrabbiata.jpg",
-        title: "COZZE ALLI ARABIATA",
+        title: "COZZE ALL'ARRABBIATA",
         description: "fresh mussels with spicy marinara sauce",
         price: "$18.95",
     },
@@ -42,13 +42,13 @@ export const hotItems = [
     },
     {
         image: "/images/pasta/red-clam.jpg",
-        title: "VONGOLE POSILIPO",
-        description: "fresh clams with lite marinara sauce",
+        title: "VONGOLE POSILLIPO",
+        description: "fresh clams with light marinara sauce",
         price: "$19.95",
     },
     {
         image: "/images/antipasti/meat-balls-marinara.jpg",
-        title: "MEAT BALLS MARINARA (2 PIECES)",
+        title: "MEATBALLS MARINARA (2 PIECES)",
         description: "",
         price: "$15.95",
     },

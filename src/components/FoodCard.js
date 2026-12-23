@@ -2,18 +2,15 @@
 
 import Image from "next/image";
 
-// A name such as POLLO/EGGPLANT PARMIGIANA may break after the slash.
+// A name may break after a slash (POLLO/EGGPLANT PARMIGIANA) or after an apostrophe
+// (COZZE ALL'ARRABBIATA), so the long word after it moves to the next line whole.
 // Below 1024 px the name is 18 px and the photo smaller (96 px on a phone, 112 px with two cards side
 // by side on a tablet): beside the photo and the price, the menu's longest word (SCARPARIELLO) then
 // stays whole down to a 360 px screen.
 const titleParts = (title) =>
-    title.split("/").map((part, index) => (
+    title.split(/(?<=[/'])/).map((part, index) => (
         <span key={index}>
-            {index > 0 && (
-                <>
-                    /<wbr />
-                </>
-            )}
+            {index > 0 && <wbr />}
             {part}
         </span>
     ));

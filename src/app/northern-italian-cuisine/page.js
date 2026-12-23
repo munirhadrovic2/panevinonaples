@@ -39,11 +39,11 @@ const sentence = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
 const NORTHERN_DISHES = [
     { name: "Ossobucco", origin: "Milan, Lombardy", item: fromMenu(specialsItems, "OSSOBUCCO"), href: "/specials", menu: "Chef's specials" },
-    { name: "Costoletta di Vitelo Royale", origin: "Barolo wine of Piedmont", item: fromMenu(vealItems, "COSTOLETTA DI VITELO ROYALE"), href: "/pollo", menu: "Veal menu" },
+    { name: "Costoletta di Vitello Royale", origin: "Barolo wine of Piedmont", item: fromMenu(vealItems, "COSTOLETTA DI VITELLO ROYALE"), href: "/pollo", menu: "Veal menu" },
     { name: "Pasta Bolognese", origin: "Bologna, Emilia-Romagna", item: fromMenu(pastaItems, "PASTA MEAT SAUCE (BOLOGNESE)"), href: "/pasta", menu: "Pasta menu" },
     { name: "Lasagna alla Panevino", origin: "Emilia-Romagna", item: fromMenu(homemadePastaItems, "LASAGNA ALLA PANEVINO"), href: "/pasta", menu: "Pasta menu" },
     { name: "Gnocchi Pesto", origin: "Pesto of Genoa, Liguria", item: fromMenu(homemadePastaItems, "GNOCCHI PESTO"), href: "/pasta", menu: "Pasta menu" },
-    { name: "Paglia and Fieno Trevisa", origin: "Radicchio of Treviso, Veneto", item: fromMenu(homemadePastaItems, "PAGLIA AND FIENO TREVISA"), href: "/pasta", menu: "Pasta menu" },
+    { name: "Paglia e Fieno Trevisana", origin: "Radicchio of Treviso, Veneto", item: fromMenu(homemadePastaItems, "PAGLIA E FIENO TREVISANA"), href: "/pasta", menu: "Pasta menu" },
     { name: "Bresaola", origin: "Valtellina, Lombardy", item: fromMenu(saladItems, "BRESAOLA"), href: "/salad", menu: "Cold antipasti" },
     { name: "Carpaccio", origin: "Venice, Veneto", item: fromMenu(saladItems, "CARPACCIO"), href: "/salad", menu: "Cold antipasti" },
 ];
@@ -53,7 +53,7 @@ const SOUTHERN_DISHES = [
     { name: "Gnocchi Sorrentino", note: "from Sorrento", item: fromMenu(homemadePastaItems, "GNOCCHI SORRENTINO"), href: "/pasta" },
     { name: "Spaghetti Puttanesca", note: "from Naples", item: fromMenu(pastaItems, "SPAGHETTI PUTTANESCA"), href: "/pasta" },
     { name: "Caprese", note: "from the island of Capri", item: fromMenu(saladItems, "CAPRESE"), href: "/salad" },
-    { name: "Vongole Posilipo", note: "named for a seaside quarter of Naples", item: fromMenu(hotItems, "VONGOLE POSILIPO"), href: "/antipasti" },
+    { name: "Vongole Posillipo", note: "named for a seaside quarter of Naples", item: fromMenu(hotItems, "VONGOLE POSILLIPO"), href: "/antipasti" },
     { name: "Eggplant Parmigiana", note: "a classic of the south", item: fromMenu(parmigianaItems, "EGGPLANT PARMIGIANA"), href: "/pollo" },
 ];
 
@@ -67,7 +67,7 @@ const REGIONS = [
         text: "The northwest corner, under the French and Swiss Alps. Known for the red wines Barolo and Barbaresco, white truffles from Alba, hazelnuts and beef, and for braising meat slowly in wine.",
         dishes: [
             dishLink(specialsItems, "OSSOBUCCO", "Ossobucco", "/specials"),
-            dishLink(vealItems, "COSTOLETTA DI VITELO ROYALE", "Costoletta di Vitelo Royale", "/pollo"),
+            dishLink(vealItems, "COSTOLETTA DI VITELLO ROYALE", "Costoletta di Vitello Royale", "/pollo"),
         ],
     },
     {
@@ -83,7 +83,7 @@ const REGIONS = [
         text: "Venice and its mainland. Carpaccio was created in Venice in 1950, the red radicchio comes from Treviso, and the hills north of the city give Italy its Prosecco.",
         dishes: [
             dishLink(saladItems, "CARPACCIO", "Carpaccio", "/salad"),
-            dishLink(homemadePastaItems, "PAGLIA AND FIENO TREVISA", "Paglia and Fieno Trevisa", "/pasta"),
+            dishLink(homemadePastaItems, "PAGLIA E FIENO TREVISANA", "Paglia e Fieno Trevisana", "/pasta"),
         ],
     },
     {
@@ -105,7 +105,7 @@ const REGIONS = [
     {
         name: "Friuli Venezia Giulia",
         text: "The far northeast, on the borders with Austria and Slovenia. Known for San Daniele prosciutto, air-cured in the hills, and for crisp white wines.",
-        dishes: [dishLink(saladItems, "PROSCIUTTO MELON", "Prosciutto Melon", "/salad")],
+        dishes: [dishLink(saladItems, "PROSCIUTTO E MELONE", "Prosciutto e Melone", "/salad")],
     },
 ];
 
@@ -146,9 +146,9 @@ const COURSES = [
 
 // The spicy dishes on the menu, named in an answer below; checked against the menu.
 const SPICY = [
-    dishLink(pastaItems, "PENNE ALLA ARABIJATA", "Penne alla Arabijata", "/pasta"),
-    dishLink(hotItems, "COZZE ALLI ARABIATA", "Cozze alli Arabiata", "/antipasti"),
-    dishLink(seafoodItems, "SHRIMP ARRABIATA", "Shrimp Arrabiata", "/seafood"),
+    dishLink(pastaItems, "PENNE ALL'ARRABBIATA", "Penne all'Arrabbiata", "/pasta"),
+    dishLink(hotItems, "COZZE ALL'ARRABBIATA", "Cozze all'Arrabbiata", "/antipasti"),
+    dishLink(seafoodItems, "SHRIMP ALL'ARRABBIATA", "Shrimp all'Arrabbiata", "/seafood"),
 ];
 const BOLOGNESE = dishLink(pastaItems, "PASTA MEAT SAUCE (BOLOGNESE)", "Pasta Bolognese", "/pasta");
 const MARINARA = dishLink(pastaItems, "SPAGHETTI MARINARA", "Spaghetti Marinara", "/pasta");
