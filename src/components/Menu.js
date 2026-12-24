@@ -6,13 +6,15 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPrint } from "@fortawesome/free-solid-svg-icons";
 
 export default function Menu() {
+    // `lines`: the name as it stands on the card, big, in one or two rows. Its sizes below are written
+    // as [..rem] because Tailwind's text-3xl also sets a fixed row height, too tight for two rows.
     const menuItems = [
-        { title: "Antipasti", image: "/images/menu/antipasti.jpg", link: "/antipasti" },
-        { title: "Salad and Antipasti (Cold)", image: "/images/menu/salad.jpg", link: "/salad" },
-        { title: "Pasta", image: "/images/menu/pasta.jpg", link: "/pasta" },
-        { title: "Pollo (Chicken), Vitello (Veal), and Parmigiana", image: "/images/menu/pollo.jpg", link: "/pollo" },
-        { title: "Seafood", image: "/images/menu/seafood.jpg", link: "/seafood" },
-        { title: "Specials of the Night", image: "/images/menu/specials.jpg", link: "/specials" },
+        { title: "Antipasti", lines: ["Antipasti"], image: "/images/menu/antipasti.jpg", link: "/antipasti" },
+        { title: "Salad and Antipasti (Cold)", lines: ["Salad and", "Antipasti (Cold)"], image: "/images/menu/salad.jpg", link: "/salad" },
+        { title: "Pasta", lines: ["Pasta"], image: "/images/menu/pasta.jpg", link: "/pasta" },
+        { title: "Pollo (Chicken), Vitello (Veal), and Parmigiana", lines: ["Chicken, Veal", "and Parmigiana"], image: "/images/menu/pollo.jpg", link: "/pollo" },
+        { title: "Seafood", lines: ["Seafood"], image: "/images/menu/seafood.jpg", link: "/seafood" },
+        { title: "Specials of the Night", lines: ["Specials", "of the Night"], image: "/images/menu/specials.jpg", link: "/specials" },
     ];
 
     return (
@@ -35,9 +37,15 @@ export default function Menu() {
                                 height={300}
                                 className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
                             />
-                            <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
-                                <h3 className="text-white text-xl font-semibold text-center px-4">
-                                    {item.title}
+                            {/* Darkest at the bottom, where the name stands, so white stays readable on any photo */}
+                            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/80 via-black/40 to-black/10 p-5 md:p-4 lg:p-6">
+                                <h3 className="text-left text-[min(2.25rem,10.5vw)] font-bold leading-[1.1] tracking-tight text-white sm:text-[1.875rem] md:text-[1.5rem] lg:text-[1.875rem] xl:text-[2.625rem]">
+                                    {item.lines.map((line, row) => (
+                                        <span key={line} className="block">
+                                            {row > 0 && " "}
+                                            {line}
+                                        </span>
+                                    ))}
                                 </h3>
                             </div>
                         </Link>
