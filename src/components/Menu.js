@@ -27,7 +27,7 @@ export default function Menu() {
                 </h2>
 
                 {/* Menu Items Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mb-12">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
                     {menuItems.map((item, index) => (
                         <Link href={item.link} key={index} className="relative group overflow-hidden rounded-lg shadow-md block">
                             <Image
@@ -38,8 +38,8 @@ export default function Menu() {
                                 className="object-cover w-full h-60 group-hover:scale-105 transition-transform duration-300"
                             />
                             {/* Darkest at the bottom, where the name stands, so white stays readable on any photo */}
-                            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/80 via-black/40 to-black/10 p-5 md:p-4 lg:p-6">
-                                <h3 className="text-left text-[min(2.25rem,10.5vw)] font-bold leading-[1.1] tracking-tight text-white sm:text-[1.875rem] md:text-[1.5rem] lg:text-[1.875rem] xl:text-[2.625rem]">
+                            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/80 via-black/40 to-black/10 p-5 lg:p-6">
+                                <h3 className="text-left text-[min(1.875rem,7.8vw)] font-bold uppercase leading-[1.15] tracking-normal text-white sm:text-[1.5rem] md:text-[1.875rem] lg:text-[1.625rem] xl:text-[2.125rem]">
                                     {item.lines.map((line, row) => (
                                         <span key={line} className="block">
                                             {row > 0 && " "}
