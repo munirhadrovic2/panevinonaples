@@ -10,7 +10,12 @@ const GURU_BADGE_CSS = "https://awards.infcdn.net/sq5_n.css";
 // Links inside the story's text (the same words were bold before; a link keeps them bold)
 const TEXT_LINK = "font-bold text-primary underline underline-offset-4";
 
-function AwardTile({ award, onOpen }) {
+// The newest awards stand larger in a row of their own; the rest follow in the masonry
+const newestAwards = awards.filter((award) => award.ratio);
+const otherAwards = awards.filter((award) => !award.ratio);
+const TILE_SIZES = "(min-width: 1280px) 160px, (min-width: 768px) 20vw, (min-width: 640px) 25vw, 33vw";
+
+function AwardTile({ award, onOpen, sizes = TILE_SIZES }) {
     return (
         <button
             type="button"
@@ -23,7 +28,7 @@ function AwardTile({ award, onOpen }) {
                 alt={awardAlt(award)}
                 width={0}
                 height={0}
-                sizes="(min-width: 1280px) 160px, (min-width: 768px) 20vw, (min-width: 640px) 25vw, 33vw"
+                sizes={sizes}
                 className="h-auto w-full"
             />
             <span className="mt-2 block text-xs font-medium tracking-wide text-gray-500">
@@ -104,8 +109,22 @@ export default function Awards() {
                             </p>
                         </div>
 
+                        {/* Each tile grows by its picture's shape from a base of its own side padding (p-2, sm:p-3),
+                            so the three pictures get the same height */}
+                        <ul className="mx-auto mb-6 flex max-w-4xl justify-center gap-3 sm:mb-10 sm:gap-6">
+                            {newestAwards.map((award) => (
+                                <li key={award.src} className="min-w-0 basis-4 sm:basis-6" style={{ flexGrow: award.ratio }}>
+                                    <AwardTile
+                                        award={award}
+                                        onOpen={setSelectedAward}
+                                        sizes="(min-width: 960px) 290px, 33vw"
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+
                         <ul className="columns-3 gap-4 sm:columns-4 sm:gap-6 md:columns-5 lg:columns-6 xl:columns-7">
-                            {awards.map((award) => (
+                            {otherAwards.map((award) => (
                                 <li key={award.src} className="mb-4 break-inside-avoid sm:mb-6">
                                     <AwardTile award={award} onOpen={setSelectedAward} />
                                 </li>

@@ -2,7 +2,11 @@
 // `name` + `year` also feed the Restaurant schema's `award` list (src/lib/seo.js),
 // so adding a badge here is all it takes. Keep `name` identical across years
 // for recurring awards so they merge into one schema entry.
+// `ratio` (the picture's width / height) puts a badge in the larger first row.
 export const awards = [
+    { src: "/images/awards/restaurant-guru-2026.jpg", name: "Restaurant Guru Recommended", year: 2026, ratio: 1200 / 1697 },
+    { src: "/images/awards/guide-to-florida-2026.jpg", name: "Guide to Florida Best of Florida, Honorable Mention", year: 2026, ratio: 1200 / 1529 },
+    { src: "/images/awards/businessrate-2026.jpg", name: "BusinessRate Top 3 Italian Restaurants in Naples", year: 2026, ratio: 1200 / 1500 },
     // The published list itself, with Panevino's line marked (owner, 18 Dec 2026).
     { src: "/images/awards/top50-florida-2026.jpg", name: "Daily Rank Dept. 50 Best Italian Restaurants in Florida", year: 2026 },
     { src: "/images/awards/award-google-2025.png", name: "BusinessRate Top 3 Italian Restaurants in Naples", year: 2025 },

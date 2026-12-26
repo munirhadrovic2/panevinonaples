@@ -2,7 +2,7 @@
 // the picture the social posts use, and the published list itself with Panevino's line marked.
 // Side by side from 768px, one under the other on a phone. Each picture's flex number is its
 // width / height, which is what gives the two the same height side by side.
-// The first picture dials the restaurant, like the holiday picture does; the list opens large.
+// The first picture dials the restaurant; the list opens large.
 import { sizedPhoto, srcSetFor } from "@/lib/photoSizes";
 
 const CARD = "/images/social/top50-rated-feed.jpg"; // 1080 x 1350
